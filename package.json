@@ -1,0 +1,79 @@
+{
+  "name": "@intelicore-ai/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript SDK for instrumenting AI agents with Intellicore",
+  "keywords": [
+    "ai",
+    "llm",
+    "observability",
+    "evaluation",
+    "intellicore",
+    "tracing",
+    "agents"
+  ],
+  "homepage": "https://github.com/intelicore-ai/intellicore-sdk-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/intelicore-ai/intellicore-sdk-typescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/intelicore-ai/intellicore-sdk-typescript.git"
+  },
+  "license": "MIT",
+  "author": "Intellicore AI <engineering@intelicore.ai>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./integrations/openai": {
+      "import": "./dist/integrations/openai.js",
+      "require": "./dist/integrations/openai.cjs",
+      "types": "./dist/integrations/openai.d.ts"
+    },
+    "./integrations/vercel-ai": {
+      "import": "./dist/integrations/vercel-ai.js",
+      "require": "./dist/integrations/vercel-ai.cjs",
+      "types": "./dist/integrations/vercel-ai.d.ts"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.1"
+  },
+  "peerDependencies": {
+    "openai": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "openai": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
